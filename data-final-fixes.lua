@@ -1,38 +1,53 @@
-local Stacking = require("prototypes.stacking")
-local LaneFiltering = require("prototypes.lane_filtering")
-local make_stacking_lane_filtering = require("prototypes.stacking_lane_filtering")
+-- Keep AAI's original entity and item names. This preserves placed loaders.
+local names = {"aai-loader", "aai-fast-loader", "aai-express-loader"}
+local belt_tech = data.raw.technology["py-transport-belt-capacity-1"]
+assert(belt_tech and data.raw.item["py-stack-inserter"], "pY stacking prototypes are required")
+assert(feature_flags["space_travel"], "Enable All Feature Flags or Space Age is required for belt stacking")
 
-local function insert_all(ntable, sub)
-    if not sub then return end
-    for _, v in ipairs(sub) do
-        table.insert(ntable, v)
-    end
+local function double_ingredient(ingredient)
+    if ingredient.amount then ingredient.amount = ingredient.amount * 2 end
+    if ingredient.amount_min then ingredient.amount_min = ingredient.amount_min * 2 end
+    if ingredient.amount_max then ingredient.amount_max = ingredient.amount_max * 2 end
+    if ingredient[2] then ingredient[2] = ingredient[2] * 2 end
 end
 
-local has_stack_inserter = true
+for _, name in ipairs(names) do
+    local entity = assert(data.raw["loader-1x1"][name])
+    local recipe = assert(data.raw.recipe[name])
+    local original_tech = assert(data.raw.technology[name])
 
-local enable_stacking = settings.startup["aai-loaders-stacking-filtering-enable-stacking"].value and has_stack_inserter
-local enable_lane_filtering = settings.startup["aai-loaders-stacking-filtering-enable-lane-filtering"].value
-local enable_stacking_lane_filtering = settings.startup["aai-loaders-stacking-filtering-enable-stacking-lane-filtering"]
-    .value and enable_stacking
+    entity.max_belt_stack_size = settings.startup["aai-loaders-stacking-filtering-stack-size"].value
+    entity.filter_count = 2
+    entity.per_lane_filters = true
 
-local protos = {}
-for k, v in pairs(data.raw["loader-1x1"]) do
-    if k:find("aai-") == 1 then
-        if enable_stacking then
-            insert_all(protos,
-                Stacking.make_stacking(table.deepcopy(v), table.deepcopy(data.raw["item"][k]),
-                    enable_stacking_lane_filtering))
-        end
-        if enable_lane_filtering then
-            insert_all(protos, LaneFiltering.make_lane_filtering(table.deepcopy(v), table.deepcopy(data.raw["item"][k])))
-        end
-        if enable_stacking_lane_filtering then
-            insert_all(protos, make_stacking_lane_filtering(table.deepcopy(v), table.deepcopy(data.raw["item"][k])))
+    -- The original recipe cannot consume itself. Expand two copies of its
+    -- ingredients, then add the pY stack inserters used by the old addon.
+    recipe.ingredients = table.deepcopy(recipe.ingredients)
+    for _, ingredient in ipairs(recipe.ingredients) do double_ingredient(ingredient) end
+    table.insert(recipe.ingredients, {type = "item", name = "py-stack-inserter", amount = 8})
+    recipe.enabled = false
+
+    -- Move the recipe unlock behind pY belt research without changing the
+    -- original AAI technology or its other effects.
+    for _, technology in pairs(data.raw.technology) do
+        for i = #(technology.effects or {}), 1, -1 do
+            local effect = technology.effects[i]
+            if effect.type == "unlock-recipe" and effect.recipe == name then
+                table.remove(technology.effects, i)
+            end
         end
     end
-end
-
-if #protos > 0 then
-    data:extend(protos)
+    local tech = {
+        type = "technology",
+        name = name .. "-py-stacking",
+        icon = original_tech.icon,
+        icon_size = original_tech.icon_size,
+        icons = table.deepcopy(original_tech.icons),
+        localised_name = {"", {"technology-name." .. name}, " (pY stacking)"},
+        prerequisites = {name, "py-transport-belt-capacity-1"},
+        effects = {{type = "unlock-recipe", recipe = name}},
+        unit = table.deepcopy(belt_tech.unit),
+    }
+    tech.unit.count = math.max(1, math.floor(tech.unit.count / 2))
+    data:extend{tech}
 end

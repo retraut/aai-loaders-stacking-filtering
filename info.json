@@ -1,10 +1,10 @@
 {
   "name": "aai-loaders-py-stacking",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "title": "AAI Loaders - pY Stacking and Filtering",
   "author": "retraut",
   "factorio_version": "2.1",
-  "description": "Stacking and lane-filtering variants of AAI Loaders using Pyanodons recipes.",
+  "description": "Expensive pY stacking and lane filtering for the original AAI Loaders.",
   "dependencies": [
     "base >= 2.1.1",
     "aai-loaders >= 0.3.0",

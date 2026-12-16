@@ -8,9 +8,9 @@ assert info["name"] == "aai-loaders-py-stacking"
 assert info["factorio_version"] == "2.1"
 assert "aai-loaders >= 0.3.0" in info["dependencies"]
 assert (root / "data-final-fixes.lua").is_file()
-files = ["info.json", "data-final-fixes.lua", "settings.lua", "LICENSE",
+files = ["info.json", "data-final-fixes.lua", "settings.lua", "control.lua", "LICENSE",
          "NOTICE.md", "README.md", "changelog.txt", "thumbnail.png"]
-files += [str(p.relative_to(root)) for folder in ("prototypes", "locale")
+files += [str(p.relative_to(root)) for folder in ("migrations", "locale")
           for p in (root / folder).rglob("*") if p.is_file()]
 prefix = f'{info["name"]}_{info["version"]}'
 out = root / "dist"

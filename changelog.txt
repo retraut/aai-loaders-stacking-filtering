@@ -1,4 +1,10 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.1.1
+Date: 2026-12-16
+  Changes:
+    - Use one set of original AAI loaders with expensive pY stacking recipes.
+    - Migrate old stacking and lane-filtering variants to original loaders.
+---------------------------------------------------------------------------------------------------
 Version: 0.1.0
 Date: 2026-12-16
   Features:
