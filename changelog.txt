@@ -1,18 +1,5 @@
 ---------------------------------------------------------------------------------------------------
-Version: 0.1.2
-Date: 2024-12-30
-  Graphics:
-    - Added stacking / filtering icons to entity icons (these are used in upgrade/rebuild indicators and in the Editor).
-      In-world sprites are still unaffected.
-  Info:
-    - Bumped base dependency to 2.0.17, since per-lane filtering wasn't added until then
----------------------------------------------------------------------------------------------------
-Version: 0.1.1
-Date: 2024-12-30
-  Bugfixes:
-    - Fixed malformed script reference causing crash on start
----------------------------------------------------------------------------------------------------
 Version: 0.1.0
-Date: 2024-12-30
-  Major Features:
-    - Initial release
+Date: 2026-12-16
+  Features:
+    - Initial Factorio 2.1 pY integration.

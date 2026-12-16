@@ -1,19 +1,22 @@
 {
-  "name": "aai-loaders-stacking-filtering",
-  "version": "0.1.2",
-  "title": "AAI Loaders - Stacking and Filtering",
-  "author": "LuminaSapphira",
-  "factorio_version": "2.0",
-  "description": "Adds stacking- and lane-filtering- capable variants of AAI Loaders",
+  "name": "aai-loaders-py-stacking",
+  "version": "0.1.0",
+  "title": "AAI Loaders - pY Stacking and Filtering",
+  "author": "retraut",
+  "factorio_version": "2.1",
+  "description": "Stacking and lane-filtering variants of AAI Loaders using Pyanodons recipes.",
   "dependencies": [
-    "base >= 2.0.17",
-    "? space-age",
-    "aai-loaders >= 0.2.5",
-    "? stack-inserters",
+    "base >= 2.1.1",
+    "aai-loaders >= 0.3.0",
+    "pymodpack >= 3.0.0",
+    "pycoalprocessing",
+    "pypostprocessing",
+    "? enable-all-feature-flags",
     "? lane-balancers",
-    "? lane-splitters"
+    "? lane-splitters",
+    "! aai-loaders-stacking-filtering",
+    "! aai-loaders-stacking-filtering-py-fork",
+    "! aai-loaders-stacking-filtering-paules"
   ],
-  "package": {
-    "ignore": ["justfile", "fmtk/**/*", "build/**/*"]
-  }
+  "homepage": "https://github.com/retraut/aai-loaders-stacking-filtering"
 }

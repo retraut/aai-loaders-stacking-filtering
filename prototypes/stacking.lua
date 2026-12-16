@@ -20,13 +20,12 @@ function Stacking.generate_recipe(item, orig_item_name)
     return {
         name = item.name,
         type = "recipe",
-        category = "crafting",
+        categories = {"crafting"},
         order = item.order,
         enabled = false,
         ingredients = {
             { type = "item", name = orig_item_name,    amount = 2 },
-            { type = "item", name = "stack-inserter",  amount = 8 },
-            { type = "item", name = "processing-unit", amount = 2 },
+            { type = "item", name = "py-stack-inserter",  amount = 8 },
         },
         results = {
             { type = "item", name = item.name, amount = 1 }
@@ -42,16 +41,10 @@ function Stacking.generate_tech(item, orig_tech, include_lane_filters)
             { type = "unlock-recipe", recipe = item.name, },
             include_lane_filters and { type = "unlock-recipe", recipe = item.name .. "-lane-filtering" } or nil
         },
-        prerequisites = { "stack-inserter", orig_tech.name },
-        unit = table.deepcopy(data.raw["technology"]["stack-inserter"].unit),
+        prerequisites = { "py-transport-belt-capacity-1", orig_tech.name },
+        unit = table.deepcopy(data.raw["technology"]["py-transport-belt-capacity-1"].unit),
         icons = table.deepcopy(orig_tech.icons),
     }
-    table.insert(technology.icons, {
-        icon = data.raw["item"]["stack-inserter"].icon,
-        icon_size = 64,
-        scale = 0.75,
-        shift = { -32, 32 },
-    })
     technology.unit.count = technology.unit.count / 2
     return technology
 end

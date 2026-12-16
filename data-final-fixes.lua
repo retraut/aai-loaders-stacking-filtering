@@ -9,7 +9,7 @@ local function insert_all(ntable, sub)
     end
 end
 
-local has_stack_inserter = feature_flags["space_travel"] and (data.raw["inserter"]["stack-inserter"] and true or false)
+local has_stack_inserter = true
 
 local enable_stacking = settings.startup["aai-loaders-stacking-filtering-enable-stacking"].value and has_stack_inserter
 local enable_lane_filtering = settings.startup["aai-loaders-stacking-filtering-enable-lane-filtering"].value

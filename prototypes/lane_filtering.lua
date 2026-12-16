@@ -58,7 +58,7 @@ function LaneFiltering.generate_recipe(item, orig_item_name, splitter_item_name)
     return {
         name = item.name,
         type = "recipe",
-        category = "crafting",
+        categories = {"crafting"},
         order = item.order,
         enabled = false,
         ingredients = {
